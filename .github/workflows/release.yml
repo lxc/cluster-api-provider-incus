@@ -21,7 +21,11 @@ jobs:
         run: |
           make ko-login USERNAME=${{ github.actor }} PASSWORD=${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build image
+      - name: Build simplestreams manager image
+        run: |
+          make simplestreams-ko-push TAG=${{ github.ref_name }}
+
+      - name: Build manager image
         run: |
           make ko-push TAG=${{ github.ref_name }}
 
