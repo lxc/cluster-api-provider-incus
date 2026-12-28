@@ -227,6 +227,17 @@ kini: $(LOCALBIN) ## Build kini for development
 kini-release: $(LOCALBIN) ## Build kini release binaries
 	./hack/scripts/kini/build-cross.sh $(LOCALBIN) $(TAG)
 
+##@ Simplestreams
+
+simplestreams-ko-build: KO_DOCKER_REPO = $(REPO)/simplestreams
+simplestreams-ko-build: TARBALL = $(LOCALBIN)/simplestreams.tar
+simplestreams-ko-build: ko $(LOCALBIN) ## Build simplestreams manager image and load to local docker instance.
+	$(KO) build ./cmd/exp/simplestreams --bare --tags $(TAG) --sbom=none --platform=$(LOCAL_PLATFORM) --tarball $(TARBALL) --push=false
+
+simplestreams-ko-push: KO_DOCKER_REPO = $(REPO)/simplestreams
+simplestreams-ko-push: ko ## Build and push simplestreams manager image.
+	$(KO) build ./cmd/exp/simplestreams --bare --tags $(TAG) --sbom=none --platform=$(PLATFORMS)
+
 ##@ Deployment
 
 ifndef ignore-not-found
@@ -272,6 +283,10 @@ KO_VERSION ?= v0.19.1
 .PHONY: image-builder
 image-builder: $(LOCALBIN)
 	go build -o $(IMAGE_BUILDER) ./cmd/exp/image-builder
+
+.PHONY: simplestreams
+simplestreams: $(LOCALBIN)
+	go build -o $(IMAGE_BUILDER) ./cmd/exp/simplestreams
 
 .PHONY: kustomize
 kustomize: $(KUSTOMIZE) ## Download kustomize locally if necessary.
