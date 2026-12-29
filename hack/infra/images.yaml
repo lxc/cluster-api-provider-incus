@@ -32,7 +32,7 @@ images:
     type: container
     alias: [kubeadm/v1.33.5, kubeadm/v1.33.5/ubuntu]
     source: https://github.com/lxc/cluster-api-provider-incus/releases/download/kubeadm-images/kubeadm-v1.33.5-container-ubuntu-amd64.tar.gz
-    checksum: sha256:d97e020dae111fa03b673d271a86d8a45d2a0eb28ab95734382544274cdb4e30
+    checksum: sha256:fb86ba54537ebdaddf3cf355236bd6d3b48e488cd2242be76a9ad23ddf3c6ab9
   kubeadm-v1.33.5-container-arm64:
     type: container
     alias: [kubeadm/v1.33.5, kubeadm/v1.33.5/ubuntu]
@@ -132,3 +132,18 @@ images:
     type: virtual-machine
     alias: [kubeadm/v1.37.0, kubeadm/v1.37.0/ubuntu]
     source: https://github.com/lxc/cluster-api-provider-incus/releases/download/kubeadm-images/kubeadm-v1.37.0-virtual-machine-ubuntu-amd64.tar.gz
+
+  kubeadm-v1.38.0-container-amd64:
+    type: container
+    alias: [kubeadm/v1.38.0, kubeadm/v1.38.0/ubuntu]
+    source: https://github.com/lxc/cluster-api-provider-incus/releases/download/kubeadm-images/kubeadm-v1.38.0-container-ubuntu-amd64.tar.gz
+    checksum: sha256:427e8572cb13abdbce95b46e37059223cbb9c91808e77b7f5736ad7708179436
+  kubeadm-v1.38.0-container-arm64:
+    type: container
+    alias: [kubeadm/v1.38.0, kubeadm/v1.38.0/ubuntu]
+    source: https://github.com/lxc/cluster-api-provider-incus/releases/download/kubeadm-images/kubeadm-v1.38.0-container-ubuntu-arm64.tar.gz
+    checksum: sha256:4ac52b5f288bd0c8dd4e6c0cfc36aecb6f5744d2b1021d08eed911716cf52a3d
+  kubeadm-v1.38.0-virtual-machine-amd64:
+    type: virtual-machine
+    alias: [kubeadm/v1.38.0, kubeadm/v1.38.0/ubuntu]
+    source: https://github.com/lxc/cluster-api-provider-incus/releases/download/kubeadm-images/kubeadm-v1.38.0-virtual-machine-ubuntu-amd64.tar.gz

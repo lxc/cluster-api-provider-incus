@@ -272,6 +272,7 @@ GOLANGCI_LINT ?= $(LOCALBIN)/golangci-lint
 GINKGO ?= $(LOCALBIN)/ginkgo
 KO ?= $(LOCALBIN)/ko
 IMAGE_BUILDER ?= $(LOCALBIN)/image-builder
+SIMPLESTREAMS ?= $(LOCALBIN)/simplestreams
 
 ## Tool Versions
 KUSTOMIZE_VERSION ?= v5.5.0
@@ -286,7 +287,7 @@ image-builder: $(LOCALBIN)
 
 .PHONY: simplestreams
 simplestreams: $(LOCALBIN)
-	go build -o $(IMAGE_BUILDER) ./cmd/exp/simplestreams
+	go build -o $(SIMPLESTREAMS) ./cmd/exp/simplestreams
 
 .PHONY: kustomize
 kustomize: $(KUSTOMIZE) ## Download kustomize locally if necessary.
